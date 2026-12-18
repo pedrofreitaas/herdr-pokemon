@@ -3,17 +3,16 @@
 
 export const PAGE = 16; // 4 rows of 4
 
-const RARITIES = { common: "comum", uncommon: "incomum", rare: "raro", "pseudo-legendary": "pseudo", legendary: "lendario" };
 const fold = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-// Every word has to fit: a piece of the name, the whole number (25 or #25), rarity or ball.
+// Every word has to fit: a piece of the name, the whole number (25 or #25), rarity ("pseudo" for short) or ball.
 export function search(party, text, dex, balls = []) {
   const words = fold(text).split(/\s+/).filter(Boolean), newest = party.toReversed();
   if (!words.length) return newest;
   const known = new Map(dex.pokemon.map((p) => [p.id, p]));
   return newest.filter(({ id, ball }) => {
     const { name = id, number, rarity } = known.get(id) ?? {};
-    const whole = [String(number), `#${number}`, RARITIES[rarity], ball, ...fold(balls.find((b) => b.id === ball)?.name ?? "").split(" ")];
+    const whole = [String(number), `#${number}`, rarity, rarity?.split("-")[0], ball, ...fold(balls.find((b) => b.id === ball)?.name ?? "").split(" ")];
     return words.every((word) => fold(name).includes(word) || whole.includes(word));
   });
 }

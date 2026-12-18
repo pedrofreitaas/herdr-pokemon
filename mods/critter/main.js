@@ -99,7 +99,7 @@ async function artOf(asset) {
 const party = () => shared("critter.party") ?? [];
 // What the visits of pokedex.json are multiplied by.
 const times = () => shared("critter.times") ?? 1;
-const written = (n) => String(Math.round(n * 10) / 10).replace(".", ",");
+const written = (n) => String(Math.round(n * 10) / 10);
 
 export default class Critter extends View {
   init(_props, cx) {
@@ -111,7 +111,7 @@ export default class Critter extends View {
     this.menu = null;   // { what: "bag" | "party" | "spawns", x, y }: which is open and where it hangs from
     this.faces = {};    // the art of the party, by id, of the pages seen while its menu is open
     this.page = 0;      // of the party's menu
-    this.wanted = InputState.new({ placeholder: "Buscar" });
+    this.wanted = InputState.new({ placeholder: "Search" });
     this.wanted.on("change", (_e, cx) => { if (this.menu?.what === "party") this.turnTo(0, cx); });
     this.many = InputState.new({ value: written(times()) });
     this.many.on("change", (_e, cx) => { if (this.menu?.what === "spawns") this.multiply(timesOf(this.many.value()), cx); });
@@ -529,7 +529,7 @@ export default class Critter extends View {
       y: Math.max(BALL * 2, Math.min(feet.y - RADIUS, size.height - BALL)) };
     this.finds.push(f);
     this.perform(react(w, "surprised", this.acts, this.feel), cx);
-    notify({ title: `${w.name} achou uma ${name}!${note}` });
+    notify({ title: `${w.name} found ${/^[AEIOU]/.test(name) ? "an" : "a"} ${name}!${note}` });
     const draw = (cx) => {
       if (Date.now() - f.since >= FOUND) this.finds = this.finds.filter((other) => other !== f);
       else if (this.finds.includes(f)) cx.timer.after(16, draw);
@@ -543,7 +543,7 @@ export default class Critter extends View {
     if (!this.bagged.balls.some((b) => b.id === kind)) return notify({ title: "Critter", body: `No ball is called "${kind}"` });
     if (!this.walkers.length) await this.crowd(1, cx);
     const able = this.walkers.filter((w) => this.settled(w)), w = pick(able.some((w) => w.member) ? able.filter((w) => w.member) : able);
-    if (w) this.come(w, kind, cx, " (teste)");
+    if (w) this.come(w, kind, cx, " (test)");
     else if (tries) cx.timer.after(500, (cx) => cx.spawn((cx) => this.seek(kind, cx, tries - 1)));
   }
 
@@ -595,7 +595,7 @@ export default class Critter extends View {
     if (!c.burst && ms >= BURST) {
       c.burst = true;
       playSound(`${SOUNDS}/caught-special.mp3`);
-      notify({ title: `${w.name} evoluiu para ${next.name}!` });
+      notify({ title: `${w.name} evolved into ${next.name}!` });
       if (w.member) setShared("critter.party", party().map((p) => p.key === w.member ? { ...p, id: next.id, walked: 0 } : p));
       if (this.menu?.what === "party") cx.spawn((cx) => this.meet(cx));
     }
@@ -798,7 +798,7 @@ export default class Critter extends View {
     if (!c.done && ms >= end + (c.caught ? 0 : FREE)) {
       c.done = true;
       if (c.caught && !c.mode) {
-        notify({ title: `${c.w.name} capturado!` });
+        notify({ title: `${c.w.name} was caught!` });
         setShared("critter.party", [...party(), { key: `${Date.now()}-${c.id}`, id: c.w.id, ball: c.kind, at: Date.now(), walked: c.w.walked }]);
       } else if (!c.caught) {
         // Free again: it reacts where it was, then goes on.
@@ -909,12 +909,12 @@ export default class Critter extends View {
     const now = times(), off = Boolean(shared("critter.off"));
     const set = (n, cx) => { this.multiply(n, cx); this.many.set_value(written(n)); };
     return this.hanging(t, 190).flex().flex_col().gap(4)
-      .child(div().px(4).pt(2).text_size(12).text_color(t.muted).child("Multiplicar aparições por"))
+      .child(div().px(4).pt(2).text_size(12).text_color(t.muted).child("Multiply visits by"))
       .child(this.field(t, this.many))
       .child(div().flex().children(TIMES.map((n) => this.press(t, `times-${n}`, `${n}×`, `${n} times`, (cx) => set(n, cx)).flex_1()
         .when(n === now, (el) => el.bg(t.selected).text_color(t.accent)))))
-      .child(off ? this.press(t, "times-on", "Desligado: ligar", "Turn visits on", (cx) => this.turn("on", cx)).text_color(t.accent)
-        : div().px(4).pb(2).text_size(11).text_color(t.muted).child(this.dex ? `Cerca de ${written(perHour(this.dex, now))} por hora` : ""));
+      .child(off ? this.press(t, "times-on", "Off: turn on", "Turn visits on", (cx) => this.turn("on", cx)).text_color(t.accent)
+        : div().px(4).pb(2).text_size(11).text_color(t.muted).child(this.dex ? `About ${written(perHour(this.dex, now))} an hour` : ""));
   }
 
   bagMenu(t) {
@@ -933,13 +933,13 @@ export default class Critter extends View {
   // The newest first. Who is out shows its empty ball.
   partyMenu(t) {
     const all = party().length, menu = this.hanging(t, all ? CELL * 4 + 10 : 190);
-    if (!all) return menu.child(div().p(8).text_size(12).text_color(t.muted).child("Nenhum Pokémon ainda"));
+    if (!all) return menu.child(div().p(8).text_size(12).text_color(t.muted).child("No Pokémon yet"));
     const { page, pages, from, here, found } = this.shelf();
     const turn = (id, text, label, to) => this.press(t, id, text, label, (cx) => this.turnTo(to, cx), to >= 0 && to < pages).w(34).text_size(18);
     return menu.child(this.field(t, this.wanted)).child(div().id("party-list").flex().flex_wrap().content_start().mt(4)
       // As tall as a full page while there are more, so the arrows stay under the cursor.
       .when(pages > 1, (el) => el.h(CELL * PAGE / 4))
-      .when(!here.length, (el) => el.child(div().p(8).text_size(12).text_color(t.muted).child("Ninguém com essa busca")))
+      .when(!here.length, (el) => el.child(div().p(8).text_size(12).text_color(t.muted).child("Nobody matches")))
       .children(here.map((p) => {
       const out = this.outside(p.key), face = this.faces[p.id], name = face?.name ?? p.id;
       return div().id(`party-${p.key}`).size(CELL).flex_none().flex().flex_col().items_center().justify_end().pb(4).rounded(6)
@@ -958,7 +958,7 @@ export default class Critter extends View {
     })))
       .when(pages > 1, (el) => el.child(div().flex().items_center().mt(4)
         .child(turn("party-back", "‹", "Newer", page - 1))
-        .child(div().flex_1().flex().justify_center().text_size(11).text_color(t.muted).child(`${from + 1}–${from + here.length} de ${found}`))
+        .child(div().flex_1().flex().justify_center().text_size(11).text_color(t.muted).child(`${from + 1}–${from + here.length} of ${found}`))
         .child(turn("party-on", "›", "Older", page + 1))));
   }
 
