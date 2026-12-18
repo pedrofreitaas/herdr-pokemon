@@ -135,7 +135,7 @@ You need Herdr 0.1.21 or newer, and a desktop with window blur for the glass (it
 Ask your agent in Herdr:
 
 ```text
-Read ~/.config/herdr-app/AGENTS.md, then add the layout from github.com/pedrofreitaas/herdr-app-config.
+Read ~/.config/herdr-app/AGENTS.md, then add the layout from github.com/pedrofreitaas/herdr-pokemon.
 ```
 
 Your own layout, keys and settings stay. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> to switch between layouts.
@@ -151,8 +151,8 @@ Your own layout, keys and settings stay. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+
 <br>
 
 ```sh
-git clone https://github.com/pedrofreitaas/herdr-app-config.git
-cd herdr-app-config
+git clone https://github.com/pedrofreitaas/herdr-pokemon.git
+cd herdr-pokemon
 cp -rn layouts themes mods claude-mods ~/.config/herdr-app/
 herdr-app do layout.switch glass
 ```
