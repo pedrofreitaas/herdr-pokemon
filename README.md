@@ -1,8 +1,8 @@
 <div align="center">
 
-# herdr-app-config
+# Pokémon Glass
 
-**A theme for the [Herdr](https://herdr.dev) desktop app: frosted glass, Dracula colors and Pokémon roaming the screen.**
+**A layout for the [Herdr](https://herdr.dev) desktop app: frosted glass, Dracula colors and Pokémon roaming the screen.**
 
 ![Herdr](https://img.shields.io/badge/herdr--app-0.1.21-bd93f9?style=for-the-badge&labelColor=282a36)
 ![Theme](https://img.shields.io/badge/theme-dracula-ff79c6?style=for-the-badge&labelColor=282a36)
@@ -125,25 +125,41 @@ The repository has the shape of the `~/.config/herdr-app` folder, with only the 
 | [`layouts/glass.json`](layouts/glass.json) | the layout in use: frosted glass |
 | [`layouts/pills.json`](layouts/pills.json) | the version without glass, which `glass` is based on |
 | [`themes/dracula.json`](themes/dracula.json) | theme |
-| [`keys.json`](keys.json), [`settings.json`](settings.json) | shortcuts and settings |
+| [`keys.json`](keys.json), [`settings.json`](settings.json) | my shortcuts and settings, as a reference |
+| [`RECIPE.md`](RECIPE.md) | the brief to rebuild it from scratch |
 
 ## Install
 
-You need Herdr 0.1.21 or newer and the [JetBrainsMono Nerd Font](https://www.nerdfonts.com). The PR panel also needs a logged-in [`gh`](https://cli.github.com), and the glass needs a desktop with window blur (it was made on KDE Plasma).
+You need Herdr 0.1.21 or newer, and a desktop with window blur for the glass (it was made on KDE Plasma). The review panel also needs a logged-in [`gh`](https://cli.github.com).
 
-> [!WARNING]
-> This replaces your `keys.json` and `settings.json`, and any layout, theme or mod with the same name. The first command makes a backup.
+Ask your agent in Herdr:
 
-Open Herdr once, close it and run:
-
-```sh
-cp -a ~/.config/herdr-app ~/.config/herdr-app.bak
-git clone https://github.com/pedrofreitaas/herdr-app-config.git
-cd herdr-app-config
-cp -r keys.json settings.json layouts themes mods claude-mods ~/.config/herdr-app/
+```text
+Read ~/.config/herdr-app/AGENTS.md, then add the layout from github.com/pedrofreitaas/herdr-app-config.
 ```
 
-Open Herdr and run `herdr-app do layout.switch glass`. To go back, run `herdr-app do layout.switch main`.
+Your own layout, keys and settings stay. Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> to switch between layouts.
+
+> [!IMPORTANT]
+> The Pokémon images are not in this repository, because they belong to others. Building them is a separate step, about 10 minutes plus the download. Without it you get the layout, with no Pokémon.
+
+> [!NOTE]
+> `review` and `side-crab` run `git` in your folders, only to read. `review` also reads GitHub through `gh`. `critter` runs no programs and uses no network.
+
+<details>
+<summary><b>By hand</b></summary>
+<br>
+
+```sh
+git clone https://github.com/pedrofreitaas/herdr-app-config.git
+cd herdr-app-config
+cp -rn layouts themes mods claude-mods ~/.config/herdr-app/
+herdr-app do layout.switch glass
+```
+
+`cp -n` keeps any file you already have with the same name. For the prefix, add `"ctrl-b": "mod.open:prefix"` under `global` in your `keys.json`. My own `keys.json` and `settings.json` are here as a reference.
+
+</details>
 
 <details>
 <summary><b>Turning the Pokémon on</b></summary>
