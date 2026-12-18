@@ -1,0 +1,28 @@
+{
+  "chance": 0.12,
+  "reach": 320,
+  "quiet": 75,
+  "kinds": { "ignore": 2, "one": 3, "both": 3, "chain": 3, "fight": 3, "brawl": 1 },
+  "approach": 0.6,
+  "gaps": { "talk": [0.4, 1.8], "close": [0.35, 0.9], "far": [1, 2.2] },
+  "slant": 40,
+  "turns": [3, 7],
+  "pause": [1.1, 2.4],
+  "opens": { "happy": 4, "curious": 4, "surprised": 2, "love": 2, "angry": 2, "idea": 1, "sad": 1 },
+  "answers": {
+    "happy": { "happy": 4, "curious": 2, "love": 2, "angry": 1 },
+    "curious": { "surprised": 3, "happy": 3, "curious": 2, "idea": 1, "angry": 1 },
+    "surprised": { "curious": 3, "happy": 2, "surprised": 1, "angry": 1 },
+    "love": { "love": 3, "happy": 2, "surprised": 2, "angry": 1 },
+    "angry": { "angry": 3, "sad": 2, "surprised": 2, "happy": 1 },
+    "idea": { "curious": 3, "happy": 2, "idea": 1 },
+    "sad": { "love": 2, "sad": 2, "curious": 2, "happy": 1 }
+  },
+  "blows": [2, 5],
+  "attacks": { "attack": 3, "shoot": 1 },
+  "far": { "chance": 0.45, "attacks": ["shoot"] },
+  "hit": { "hurt": 1 },
+  "start": { "angry": 3, "surprised": 1 },
+  "won": { "happy": 4, "angry": 1 },
+  "lost": { "sad": 3, "dizzy": 2, "hurt": 2, "angry": 1 }
+}

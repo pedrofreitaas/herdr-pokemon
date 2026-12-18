@@ -1,0 +1,20 @@
+herdr-app-config
+Copyright 2026 Pedro Freitas
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository includes modified copies of files from herdr-app 0.1.21
+(https://github.com/herdrdev/herdr-app), also under the Apache License 2.0:
+
+- mods/side-crab      from the sheet-side mod: animated crab icons, one-column rail footer
+- mods/pill-tabs      from the sheet-tabs mod: floating pill, extra buttons
+- layouts/pills.json  from the main layout: floating tabs, spacing
+- layouts/glass.json  from layouts/pills.json: glass, colors, review panel
+
+The Pokémon drawings seen in docs/img come from PMDCollab/SpriteCollab
+(https://github.com/PMDCollab/SpriteCollab) and are not covered by this license:
+fan art there is CC BY-NC 4.0, with its artists listed at https://sprites.pmdcollab.org.
+The balls come from PokeAPI/sprites and the balloons from Kenney's Emotes Pack (CC0).
+
+Pokémon and its characters belong to Nintendo, Creatures and Game Freak.
+This is a non-commercial fan project, not affiliated with or endorsed by them.

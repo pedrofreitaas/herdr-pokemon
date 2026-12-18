@@ -1,0 +1,68 @@
+{
+  "place": "none",
+  "title": "Critter",
+  "overlay": {
+    "kind": "window",
+    "frame": "none",
+    "key": "critter",
+    "keep": true,
+    "width": 2,
+    "height": 2,
+    "at": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "palette": [
+    {
+      "title": "Critter: on / off",
+      "command": "critter.toggle",
+      "words": "pokemon sprite pet"
+    },
+    {
+      "title": "Critter: bag",
+      "command": "critter.bag",
+      "words": "pokemon pokeball ball throw catch"
+    },
+    {
+      "title": "Critter: party",
+      "command": "critter.party",
+      "words": "pokemon caught team"
+    },
+    {
+      "title": "Critter: how often they come",
+      "command": "critter.spawns",
+      "words": "pokemon spawn rate times multiplier"
+    },
+    {
+      "title": "Critter: spawn",
+      "command": "critter.spawn",
+      "words": "sprite pet"
+    },
+    {
+      "title": "Critter: spawn common",
+      "command": "critter.spawn-common",
+      "words": "sprite pet"
+    },
+    {
+      "title": "Critter: spawn uncommon",
+      "command": "critter.spawn-uncommon",
+      "words": "sprite pet"
+    },
+    {
+      "title": "Critter: spawn rare",
+      "command": "critter.spawn-rare",
+      "words": "sprite pet"
+    },
+    {
+      "title": "Critter: spawn pseudo-legendary",
+      "command": "critter.spawn-pseudo-legendary",
+      "words": "sprite pet"
+    },
+    {
+      "title": "Critter: spawn legendary",
+      "command": "critter.spawn-legendary",
+      "words": "sprite pet"
+    }
+  ]
+}

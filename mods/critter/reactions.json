@@ -1,0 +1,26 @@
+{
+  "chance": { "alone": 0.25, "grabbed": 0.15, "dropped": 0.2, "escaped": 0.6, "released": 0.4 },
+  "quiet": 20,
+  "seconds": 3.5,
+  "reactions": {
+    "happy": { "emotes": ["faceHappy", "music", "laugh", "star"], "acts": ["dance", "appeal", "sing", "hop", "twirl"] },
+    "love": { "emotes": ["heart", "hearts"], "acts": ["appeal", "hop", "nod"] },
+    "sad": { "emotes": ["faceSad", "drop", "heartBroken"], "acts": ["cringe"] },
+    "hungry": { "emotes": ["food"], "acts": ["eat"] },
+    "sleepy": { "emotes": ["sleeps"], "acts": ["sleep"] },
+    "angry": { "emotes": ["faceAngry", "anger"], "acts": ["attack", "shake", "rear-up"] },
+    "surprised": { "emotes": ["exclamation", "exclamations"], "acts": ["hop", "look-up"] },
+    "curious": { "emotes": ["question", "dots3"], "acts": ["look-up", "nod"] },
+    "idea": { "emotes": ["idea"], "acts": ["pose", "hop"] },
+    "dizzy": { "emotes": ["swirl"], "acts": ["spin"] },
+    "hurt": { "emotes": ["drops", "anger"], "acts": ["pain", "hurt"] }
+  },
+  "events": {
+    "alone": { "happy": 5, "hungry": 3, "curious": 3, "sleepy": 2, "sad": 2, "idea": 1, "angry": 1, "love": 1 },
+    "grabbed": { "surprised": 1 },
+    "dropped": { "happy": 4, "dizzy": 3, "love": 2, "angry": 2 },
+    "escaped": { "angry": 3, "hurt": 2 },
+    "released": { "happy": 3, "love": 2 }
+  },
+  "during": { "sleep": "sleepy", "eat": "hungry" }
+}

@@ -1,0 +1,16 @@
+{
+  "balls": [
+    { "id": "poke", "name": "Poké Ball", "from": "poke-ball.png", "daily": 20, "found": 0.3 },
+    { "id": "great", "name": "Great Ball", "from": "great-ball.png", "daily": 10, "found": 0.12 },
+    { "id": "ultra", "name": "Ultra Ball", "from": "ultra-ball.png", "daily": 6, "found": 0.04 },
+    { "id": "master", "name": "Master Ball", "from": "master-ball.png", "weekly": 1, "found": 0.001 }
+  ],
+  "finders": 6,
+  "catch_percent": {
+    "common":           { "poke": 80, "great": 90, "ultra": 95, "master": 100 },
+    "uncommon":         { "poke": 60, "great": 75, "ultra": 85, "master": 100 },
+    "rare":             { "poke": 35, "great": 50, "ultra": 70, "master": 100 },
+    "pseudo-legendary": { "poke": 15, "great": 25, "ultra": 45, "master": 100 },
+    "legendary":        { "poke": 5,  "great": 10, "ultra": 20, "master": 100 }
+  }
+}

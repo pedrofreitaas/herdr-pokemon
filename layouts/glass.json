@@ -1,0 +1,413 @@
+{
+  "id": "root",
+  "cloned_from": {
+    "name": "pills",
+    "version": "0.1.21"
+  },
+  "options": {
+    "glass": {
+      "kind": "choice",
+      "label": "Glass",
+      "description": "How see-through the window is.",
+      "default": "frosted",
+      "choices": [
+        {
+          "value": "clear",
+          "label": "Clear"
+        },
+        {
+          "value": "frosted",
+          "label": "Frosted"
+        },
+        {
+          "value": "tinted",
+          "label": "Tinted"
+        }
+      ],
+      "set": {
+        "clear": {
+          "root": {
+            "background": "#191a2126"
+          },
+          "sidebar": {
+            "background": "#21222c4d"
+          },
+          "main": {
+            "content": {
+              "pane": {
+                "background": "#282a3673"
+              }
+            }
+          },
+          "review": {
+            "background": "#21222c4d"
+          }
+        },
+        "frosted": {
+          "root": {
+            "background": "#191a2140"
+          },
+          "sidebar": {
+            "background": "#21222c66"
+          },
+          "main": {
+            "content": {
+              "pane": {
+                "background": "#282a3699"
+              }
+            }
+          },
+          "review": {
+            "background": "#21222c66"
+          }
+        },
+        "tinted": {
+          "root": {
+            "background": "#191a2166"
+          },
+          "sidebar": {
+            "background": "#21222c99"
+          },
+          "main": {
+            "content": {
+              "pane": {
+                "background": "#282a36cc"
+              }
+            }
+          },
+          "review": {
+            "background": "#21222c99"
+          }
+        }
+      }
+    },
+    "pane_gaps": {
+      "kind": "choice",
+      "label": "Pane gaps",
+      "description": "Space between split panes.",
+      "default": "8",
+      "choices": [
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "8",
+          "label": "8"
+        },
+        {
+          "value": "12",
+          "label": "12"
+        }
+      ],
+      "set": {
+        "4": {
+          "sheet": {
+            "gap": 4
+          },
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 4
+              }
+            }
+          }
+        },
+        "8": {
+          "sheet": {
+            "gap": 8
+          },
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 8
+              }
+            }
+          }
+        },
+        "12": {
+          "sheet": {
+            "gap": 12
+          },
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    "sidebar_button": {
+      "kind": "choice",
+      "label": "Sidebar button",
+      "description": "What clicking the sidebar button does.",
+      "default": "rail",
+      "choices": [
+        {
+          "value": "rail",
+          "label": "Fold to rail"
+        },
+        {
+          "value": "hide",
+          "label": "Hide"
+        }
+      ]
+    },
+    "space_marks": {
+      "kind": "choice",
+      "label": "Space marks",
+      "description": "How spaces are marked in the sidebar.",
+      "default": "color",
+      "choices": [
+        {
+          "value": "color",
+          "label": "Color"
+        },
+        {
+          "value": "letter",
+          "label": "Letter"
+        }
+      ]
+    },
+    "helpers": {
+      "kind": "choice",
+      "label": "Helpers",
+      "description": "How an agent's helpers start in the agents list. Your own folds are kept.",
+      "default": "show",
+      "choices": [
+        {
+          "value": "show",
+          "label": "Show"
+        },
+        {
+          "value": "folded",
+          "label": "Folded"
+        }
+      ]
+    }
+  },
+  "type": "row",
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "children": [
+        {
+          "id": "sidebar-top",
+          "type": "block",
+          "content": {
+            "mod": "side-crab",
+            "props": {
+              "part": "top"
+            }
+          },
+          "size": {
+            "px": 46
+          },
+          "window_drag": true
+        },
+        {
+          "id": "sidebar-lists",
+          "type": "column",
+          "children": [
+            {
+              "id": "spaces",
+              "type": "block",
+              "content": {
+                "mod": "side-crab",
+                "props": {
+                  "part": "spaces"
+                }
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            },
+            {
+              "id": "agents",
+              "type": "block",
+              "content": {
+                "mod": "side-crab",
+                "props": {
+                  "part": "agents"
+                }
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            }
+          ],
+          "divider": {
+            "width": 1,
+            "color": "border",
+            "hover": "accent",
+            "active": "accent"
+          }
+        },
+        {
+          "id": "sidebar-footer",
+          "type": "block",
+          "content": {
+            "mod": "side-crab",
+            "props": {
+              "part": "foot"
+            }
+          },
+          "size": {
+            "px": 32
+          }
+        }
+      ],
+      "size": {
+        "px": 268
+      },
+      "min": 44,
+      "max": 480,
+      "resizable": false,
+      "background": "#21222c66",
+      "border": {
+        "width": 1,
+        "color": "#f8f8f21f"
+      },
+      "radius": 14
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "children": [
+        {
+          "id": "tabs",
+          "type": "block",
+          "content": {
+            "mod": "pill-tabs"
+          },
+          "size": {
+            "px": 46
+          },
+          "hidden": true,
+          "window_drag": true
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "children": [
+            {
+              "id": "sheet-left-margin",
+              "type": "row",
+              "children": [],
+              "size": {
+                "px": 0
+              },
+              "hidden": true
+            },
+            {
+              "id": "sheet",
+              "type": "row",
+              "children": [
+                {
+                  "id": "main",
+                  "type": "block",
+                  "content": {
+                    "tab": "active",
+                    "pane": {
+                      "header": {
+                        "content": {
+                          "mod": "sheet-pane"
+                        },
+                        "height": 32,
+                        "program_background": true
+                      },
+                      "background": "#282a3699",
+                      "border": {
+                        "width": 1,
+                        "color": "#f8f8f21f"
+                      },
+                      "focus": {
+                        "width": 1,
+                        "color": "#bd93f98c"
+                      },
+                      "focus_lone": false,
+                      "veil": 0,
+                      "gap": 8,
+                      "lone": true,
+                      "radius": 14
+                    }
+                  }
+                },
+                {
+                  "id": "review",
+                  "type": "block",
+                  "content": {
+                    "mod": "review"
+                  },
+                  "size": {
+                    "px": 520
+                  },
+                  "min": 320,
+                  "max": 1000,
+                  "hidden": true,
+                  "padding": 0,
+                  "background": "#21222c66",
+                  "border": {
+                    "width": 1,
+                    "color": "#f8f8f21f"
+                  },
+                  "radius": 14
+                }
+              ],
+              "gap": 8
+            }
+          ],
+          "resizable": false
+        }
+      ],
+      "resizable": false
+    }
+  ],
+  "background": "#191a2140",
+  "terminal_padding": [
+    6,
+    4
+  ],
+  "titlebar": "none",
+  "traffic_lights": [
+    12,
+    16
+  ],
+  "preview": "mods/sheet-tabs/preview.svg",
+  "title": "Glass (Dracula)",
+  "window_blur": true,
+  "theme": "dracula",
+  "terminal_opacity": 0,
+  "padding": 8,
+  "gap": 8,
+  "colors": {
+    "canvas": "#00000000",
+    "chrome": "#00000000",
+    "background": "#282a3600",
+    "surface": "#282a36f7",
+    "popover": "#21222cf0",
+    "raised": "#f8f8f214",
+    "hover": "#f8f8f21a",
+    "selected": "#bd93f933",
+    "border": "#f8f8f21f",
+    "dim": "#8b98c9"
+  },
+  "floating": [
+    {
+      "id": "tab-pills",
+      "content": {
+        "mod": "pill-tabs",
+        "props": {
+          "floating": true
+        }
+      },
+      "edge": "top",
+      "align": "center"
+    }
+  ]
+}

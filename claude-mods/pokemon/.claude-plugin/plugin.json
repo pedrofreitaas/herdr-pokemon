@@ -1,0 +1,6 @@
+{
+  "name": "pokemon",
+  "version": "0.1.0",
+  "description": "A button above the prompt that turns the Pokémon of herdr-app (the critter mod) on and off.",
+  "types": "./types/index.d.ts"
+}

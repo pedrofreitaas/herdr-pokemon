@@ -1,0 +1,35 @@
+# Only our own files go in. Herdr installs, updates or writes the rest by itself.
+/*
+!/.gitignore
+!/README.md
+# README screenshots, with made-up text
+!/docs/
+!/LICENSE
+!/NOTICE
+!/keys.json
+!/settings.json
+!/layouts/
+/layouts/*
+!/layouts/glass.json
+!/layouts/pills.json
+!/themes/
+/themes/*
+!/themes/dracula.json
+!/mods/
+/mods/*
+!/mods/critter/
+# Images and sounds: see mods/critter/ASSETS.md
+/mods/critter/sprites/
+/mods/critter/balls/
+/mods/critter/effects/
+/mods/critter/sounds/
+/mods/critter/emotes/
+!/mods/pill-tabs/
+!/mods/prefix/
+!/mods/review/
+!/mods/side-crab/
+!/claude-mods/
+__pycache__/
+*.d.ts
+!/claude-mods/*/types/index.d.ts
+*.bak*

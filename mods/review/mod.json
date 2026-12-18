@@ -1,0 +1,4 @@
+{ "place": "none",
+  "palette": [
+    { "title": "Review: open or close", "command": "layout.toggle", "args": { "id": "review" }, "words": "diff git pr github changes files pull requests" }
+  ] }

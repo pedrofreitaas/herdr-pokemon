@@ -1,0 +1,45 @@
+{
+  "moves": {
+    "walk": { "from": "Walk", "weight": 1, "speed": 1 },
+    "fly": { "from": "Hover", "weight": 1, "speed": 1.8, "slower": 4 }
+  },
+  "rests": {
+    "idle": { "from": "Idle", "weight": 6, "seconds": [1.2, 8] },
+    "sleep": { "from": "Sleep", "weight": 2.5, "seconds": [10, 40], "then": "wake" },
+    "wake": { "from": "Wake", "weight": 0, "times": [1, 1] },
+    "hop": { "from": "Hop", "weight": 1.5, "times": [1, 3] },
+    "spin": { "from": "Rotate", "weight": 1, "times": [1, 3] },
+    "shoot": { "from": "Shoot", "weight": 1, "times": [1, 2] },
+    "attack": { "from": "Attack", "weight": 1, "times": [1, 1] },
+    "eat": { "from": "Eat", "weight": 1.5, "times": [4, 10] },
+    "breathe": { "from": "DeepBreath", "weight": 1, "times": [1, 3] },
+    "sit": { "from": "Sit", "weight": 1.5, "seconds": [4, 14], "hold": true },
+    "look-up": { "from": "LookUp", "weight": 1, "seconds": [2, 5], "hold": true },
+    "nod": { "from": "Nod", "weight": 1, "times": [1, 3] },
+    "pose": { "from": "Pose", "weight": 1, "seconds": [1.5, 3], "hold": true },
+    "twirl": { "from": "Twirl", "weight": 1, "times": [1, 3] },
+    "rear-up": { "from": "RearUp", "weight": 1, "times": [1, 2] },
+    "flap": { "from": "FlapAround", "weight": 1.5, "times": [1, 3] },
+    "appeal": { "from": "Appeal", "weight": 1.5, "times": [2, 4] },
+    "dance": { "from": "Dance", "weight": 1.5, "times": [2, 5] },
+    "sing": { "from": "Sing", "weight": 1.5, "times": [2, 4] },
+    "shake": { "from": "Shake", "weight": 1, "times": [1, 2] },
+    "tail-whip": { "from": "TailWhip", "weight": 1, "times": [1, 3] },
+    "cringe": { "from": "Cringe", "weight": 0, "times": [2, 3] },
+    "pain": { "from": "Pain", "weight": 0, "times": [2, 3] },
+    "hurt": { "from": "Hurt", "weight": 0, "times": [1, 2] }
+  },
+  "instead": {
+    "charizard": {
+      "idle": { "from": "Idle", "frames": [0] },
+      "fly": { "from": "Hover", "form": "0005", "colors": {
+        "ff811b": "d73f00", "d44a0c": "9f0000", "802005": "6f0000", "ffac45": "ff875f",
+        "107fac": "4a54b5", "005580": "373f8f", "002959": "262b66",
+        "fced91": "fff700", "dec657": "dfb700", "a67423": "a76f00", "b0b8c0": "bfcff7" } }
+    },
+    "venusaur": { "idle": { "from": "Idle", "frames": [0] } },
+    "tyranitar": { "idle": { "from": "Idle", "frames": [0] } },
+    "tinkatink": { "idle": { "from": "Idle", "frames": [0] } },
+    "tinkatuff": { "idle": { "from": "Idle", "frames": [0] } }
+  }
+}
