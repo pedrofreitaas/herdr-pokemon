@@ -50,7 +50,7 @@ The [`critter`](mods/critter) mod lets Pokémon loose on top of the app while yo
 
 ### Bag, party and visits
 
-All three menus open from buttons in the tab bar. The mod's interface is in Brazilian Portuguese.
+All three menus open from buttons in the tab bar.
 
 <table>
   <tr>
@@ -65,7 +65,7 @@ All three menus open from buttons in the tab bar. The mod's interface is in Braz
   </tr>
   <tr>
     <td valign="top">Every day brings 20 Poké, 10 Great and 6 Ultra Balls. Master Balls come one a week. Party members that are out sometimes find an extra ball.</td>
-    <td valign="top">Everyone you caught, newest first, in pages. Search by name, number, rarity (in Portuguese) or ball. One click lets a Pokémon out of its ball.</td>
+    <td valign="top">Everyone you caught, newest first, in pages. Search by name, number, rarity or ball. One click lets a Pokémon out of its ball.</td>
     <td valign="top">Multiplies how often they visit, from 1× to 100× or any number you type. The same Pokémon is almost never on screen twice.</td>
   </tr>
 </table>

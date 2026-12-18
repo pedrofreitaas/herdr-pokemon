@@ -70,7 +70,6 @@ Other agents keep their own icon in the rail, with the status mark beside it.
 - Only a popup can paint outside a mod's own block. One as big as the window may stop the terminals from scrolling, so `critter` uses a 1px one and lets the Pokémon hang out of it.
 - `image()` only finds files of the app folder by relative path, and can't rotate them.
 - Saving a file of `mods/critter` reloads it: the party goes back in and wild ones vanish.
-- The menus and toasts of `critter` are in Brazilian Portuguese.
 - Fifteen Pokémon on screen take about 40% of a CPU core.
 
 ## Done when
